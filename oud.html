@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oud Essence</title>
+ <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #000000 0%, #111111 100%);
+      color: white;
+    }
+    nav {
+      width: 100%;
+      background: rgba(0,0,0,0.85);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #f5c518; }
+    .contenedor { max-width: 1400px; margin: auto; padding: 40px 20px; }
+    h1 { text-align: center; color: white; text-shadow: 2px 2px 5px black; margin-bottom: 10px; }
+    .slogan { text-align: center; color: #FFD700; font-size: 20px; margin-bottom: 5px; }
+    .envio { text-align: center; color: white; font-size: 14px; margin-bottom: 40px; }
+    .grid-perfumes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .item {
+      background: rgba(255,255,255,0.05);
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease-in-out;
+    }
+    .item:hover { transform: scale(1.05); }
+    .item img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .nombre { margin-top: 10px; font-size: 16px; font-weight: bold; color: #fff; }
+    .descripcion { margin-top: 5px; font-size: 14px; color: #ccc; min-height: 40px; }
+    .precio { margin-top: 10px; font-size: 16px; font-weight: bold; color: #FFD700; }
+    .btn-comprar {
+      background: #b0b0b0;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      margin-top: 10px;
+      display: inline-block;
+    }
+    .btn-comprar:hover { background: #888; color: #fff; }
+    #contacto-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 50px;
+      padding: 40px 20px;
+    }
+    #contacto h2 { font-size: 28px; margin-bottom: 10px; }
+    #contacto p { margin-bottom: 15px; font-size: 16px; color: #fff; }
+    #contacto a { text-decoration: none; }
+
+body {
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 50%, #1a1a1a 100%);
+  color: white;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Modal */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 200; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: auto;
+  background-color: rgba(0,0,0,0.7); 
+}
+
+.modal-contenido {
+  background-color: #111;
+  margin: 10% auto; 
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  color: white;
+  text-align: center;
+}
+
+.modal-contenido img {
+  width: 80%;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+.cerrar {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cerrar:hover {
+  color: #fff;
+}
+
+/* Imágenes principales del modal */
+.modal-contenido img {
+  width: 100%;       /* ocupa todo el ancho disponible dentro del modal */
+  max-width: 350px;  /* tamaño máximo que quieras */
+  height: 450px;     /* altura fija para uniformidad */
+  object-fit: cover; /* recorta la imagen manteniendo proporción */
+  border-radius: 8px;
+  margin: 15px auto;
+  display: block;
+}
+
+/* Miniaturas del modal */
+#modal-miniaturas img {
+  width: 70px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#modal-miniaturas img:hover {
+  transform: scale(1.05);
+  border: 2px solid #FFD700;
+}
+
+
+
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#fragancias">Fragancias</a>
+  <a href="#contacto">Contacto</a>
+    <!-- Redes sociales -->
+  <div style="display:flex; align-items:center; gap:15px; margin-left:20px;">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/oud_essenceok_" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" 
+           alt="Instagram" width="25" height="25" style="vertical-align:middle;">
+    </a>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/5493513976920" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+           alt="WhatsApp" width="25" height="25" style="vertical-align:middle;">
+    </a>
+  </div>
+
+</nav>
+
+
+  <div class="contenedor">
+    <h1 id="inicio">Oud Essence</h1>
+    <div class="slogan">Fragancias que dejan huella</div>
+    <div class="envio">Envíos a todo el país</div>
+
+    <div class="grid-perfumes" id="fragancias">
+      <!-- Bloques de perfumes (puedes duplicar hasta 25) -->
+      <div class="item">
+        <img src="imagenes/perfume1.jpg" alt="Perfume 1">
+        <div class="nombre">Lattafa Khamrah Qahwa</div>
+        <div class="descripcion"> Unisex. Fragancia cálida y envolvente, con notas de café tostado, ámbar y madera, perfecta para un aroma elegante y persistente.</div>
+        <div class="precio">$69000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume2.jpg" alt="Perfume 2">
+        <div class="nombre">Lattafa Eclaire </div>
+        <div class="descripcion"> Femenino. Delicada y sofisticada, combina flores blancas y almizcle, ideal para un toque femenino y moderno.</div>
+        <div class="precio">$71000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume3.jpg" alt="Perfume 3">
+        <div class="nombre">Lattafa Sublime</div>
+        <div class="descripcion">Unisex. Notas frescas y amaderadas que crean un equilibrio entre frescura y profundidad, perfecto para el día o la noche.</div>
+        <div class="precio">$71000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume4.jpg" alt="Perfume 4">
+        <div class="nombre">Lattafa Asad Zanzíbar</div>
+        <div class="descripcion">Masculino. Aroma intenso y especiado con acordes de madera, cuero y especias orientales, ideal para quienes buscan presencia y carácter.</div>
+        <div class="precio">$64000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a> 
+    </div>
+      <div class="item">
+        <img src="imagenes/perfume5.jpg" alt="Perfume 5">
+        <div class="nombre">Al Haramain Amber Oud Gold 120 ml</div>
+        <div class="descripcion">Unisex. Rico y lujoso, mezcla de ámbar, oud y especias cálidas, pensado para una experiencia olfativa sofisticada y duradera.</div>
+        <div class="precio">$98000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume6.jpg" alt="Perfume 6">
+        <div class="nombre">Armaf Odyssey Mandarin Sky</div>
+        <div class="descripcion">Unisex. Fresco y cítrico, con toques de mandarina y notas acuáticas, ideal para el uso diario y ambientes informales.</div>
+        <div class="precio">$75000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume7.jpg" alt="Perfume 7">
+        <div class="nombre">Afnan 9 PM Elixir</div>
+        <div class="descripcion">Masculino. Moderno y audaz, combina especias orientales con madera y ámbar, perfecto para la noche y ocasiones especiales.</div>
+        <div class="precio">$93000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+  </div>
+      <div class="item">
+        <img src="imagenes/perfume8.jpg" alt="Perfume 8">
+        <div class="nombre">Bharara King 150ml</div>
+        <div class="descripcion">Masculino. Fragancia intensa y elegante, con notas amaderadas y orientales, ideal para un look sofisticado y seguro.</div>
+        <div class="precio">$113000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume9.jpg" alt="Perfume 9">
+        <div class="nombre">Lattafa Asad Bourbon</div>
+        <div class="descripcion">Unisex. Aroma cítrico-frutal con notas de naranja, limón y almizcle, fresco y vibrante, ideal para cualquier momento del día.</div>
+        <div class="precio">$75000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+    </div>
+      <div class="item">
+        <img src="imagenes/perfume10.jpg" alt="Perfume 10">
+        <div class="nombre">Lattafa Amethyst</div>
+        <div class="descripcion">Femenino. Fragancia floral y afrutada, delicada y elegante, diseñada para resaltar la feminidad con sutileza.</div>
+        <div class="precio">$70000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume11.jpg" alt="Perfume 11">
+        <div class="nombre">Armaf Club de Nuit Intense 105 ML</div>
+        <div class="descripcion">Masculino. Potente y carismático, con notas de bergamota, manzana y madera de abeto, ideal para la noche y ocasiones especiales.</div>
+        <div class="precio">$82000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume12.jpg" alt="Perfume 12">
+        <div class="nombre">Club de Nuit Oud</div>
+        <div class="descripcion">Club de Nuit Oud
+Unisex. Fragancia intensa y envolvente con notas de oud, rosa y ámbar. Combina elegancia oriental y misterio moderno, ideal para quienes buscan dejar una huella sofisticada.</div>
+        <div class="precio">$108000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume13.jpg" alt="Perfume 13">
+        <div class="nombre">Rasasi Hawas Him</div>
+        <div class="descripcion">Masculino. Fresco y enérgico, mezcla de cítricos y maderas suaves, ideal para el día a día.</div>
+        <div class="precio">$71000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume14.jpg" alt="Perfume 14">
+        <div class="nombre">Rasasi Hawas Ice</div>
+        <div class="descripcion">Masculino. Notas acuáticas y frutales con fondo amaderado, para un aroma fresco y dinámico.</div>
+        <div class="precio">$95000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume15.jpg" alt="Perfume 15">
+        <div class="nombre">Lataffa Asad</div>
+        <div class="descripcion">Masculino. Elegante y sofisticado, combina especias, ámbar y maderas nobles, ideal para ocasiones formales.</div>
+        <div class="precio">$69000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume16.jpg" alt="Perfume 16">
+        <div class="nombre">Bharara King Parfum</div>
+        <div class="descripcion">Masculino. Aroma potente y audaz, con notas dulces de vainilla, ámbar y canela combinadas con matices amaderados. Una fragancia intensa y duradera que transmite poder y confianza.</div>
+        <div class="precio">$115000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume17.jpg" alt="Perfume 17">
+        <div class="nombre">Bharara Rose</div>
+        <div class="descripcion">Femenino. Fragancia floral y sensual que combina pétalos de rosa con notas frutales y toques ambarados. Elegante, romántica y moderna, perfecta para quienes buscan un aroma delicado pero con presencia..</div>
+        <div class="precio">$135000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume18.jpg" alt="Perfume 18">
+        <div class="nombre">Maison Alhambra Salvo Elixir</div>
+        <div class="descripcion">Masculino. Fragancia intensa y sofisticada, con notas amaderadas, especiadas y un fondo cálido de ámbar. Inspirada en la fuerza y la elegancia, ideal para destacar en cualquier ocasión.</div>
+        <div class="precio">$66000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume19.jpg" alt="Perfume 19">
+        <div class="nombre">Maison Alhambra Sceptre Malachite</div>
+        <div class="descripcion">Unisex. Fresco y sofisticado, con notas cítricas y un toque amaderado, perfecto para uso diario.</div>
+        <div class="precio">$75000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume20.jpg" alt="Perfume 20">
+        <div class="nombre">Arabian Sky</div>
+        <div class="descripcion">Masculino. Aroma cálido y profundo, mezcla de madera, ámbar y especias, ideal para la noche.</div>
+        <div class="precio">$88000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume21.jpg" alt="Perfume 21">
+        <div class="nombre">Club de Nuit Iconic </div>
+        <div class="descripcion">Femenino. Rosa intensa con fondo dulce y amaderado, elegante y romántica.</div>
+          <div class="precio">$85000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume22.jpg" alt="Perfume 22">
+        <div class="nombre">Emeer</div>
+        <div class="descripcion">Femenino. Fragancia fresca y delicada, con notas florales y frutales suaves. Perfecta para un estilo femenino y moderno, ideal para el día a día.</div>
+          <div class="precio">$90000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume23.jpg" alt="Perfume 23">
+        <div class="nombre">Pharaoh Remesesses II </div>
+        <div class="descripcion">Femenino. Fragancia dulce y frutal, con toques de cereza y almizcle, ideal para momentos casuales y juveniles.</div>
+          <div class="precio">$145000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume24.jpg" alt="Perfume 24">
+        <div class="nombre">Lattafa His Confession</div>
+        <div class="descripcion">Masculino. Aroma elegante y masculino, con notas amaderadas y especiadas, ideal para un estilo sofisticado.</div>
+          <div class="precio">$83000</div>
+        <a class="btn-comprar" href="https:+++++//wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume25.jpg" alt="Perfume 25">
+        <div class="nombre">Lattafa Her Confession</div>
+        <div class="descripcion">Femenino. Delicada y floral, con notas dulces y almizcladas, perfecta para un toque romántico.</div>
+          <div class="precio">$80000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume26.jpg" alt="Perfume 26">
+        <div class="nombre">Armaf Club de Nuit Woman</div>
+        <div class="descripcion">Femenino. Floral y afrutada, con notas frescas de rosa y jazmín, ideal para uso diario.</div>
+        <div class="precio">$75000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume29.jpg" alt="Perfume 29">
+        <div class="nombre">Nebras</div>
+        <div class="descripcion">Femenino. Fragancia intensa y sofisticada, con notas orientales y florales, ideal para ocasiones especiales.</div>
+          <div class="precio">$85000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume30.jpg" alt="Perfume 30">
+        <div class="nombre">Lattafa Yara Candy</div>
+        <div class="descripcion">Femenino. Dulce y juvenil, con notas de caramelo y flores, perfecta para un estilo moderno y divertido..</div>
+          <div class="precio">$73000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume31.jpg" alt="Perfume 31">
+        <div class="nombre">Kit My Yara Collection</div>
+        <div class="descripcion">Femenino. Dulce y juvenil, con notas de caramelo y flores, perfecta para un estilo moderno y divertido. Incluye 4 presentaciones de 25 ml.</div>
+          <div class="precio">$80000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume32.jpg" alt="Perfume 32">
+        <div class="nombre">Xerjoff Erba Pura</div>
+        <div class="descripcion">Unisex. Fragancia fresca y afrutada, con notas dulces y cítricas, ideal para cualquier momento del día.</div>
+          <div class="precio">$400000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume33.jpg" alt="Perfume 33">
+        <div class="nombre">Bade'e Al Oud Honor & Glory</div>
+        <div class="descripcion">Unisex. Fragancia intensa y sofisticada, con notas amaderadas y orientales, ideal para un aroma elegante y duradero.</div>
+          <div class="precio">$70000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume34.jpg" alt="Perfume 34">
+        <div class="nombre">Xerjoff Naxos</div>
+        <div class="descripcion">Unisex. Aroma cálido y dulce, con notas de miel, vainilla y frutas maduras, elegante y duradero.</div>
+          <div class="precio">$400000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+      <div class="item">
+        <img src="imagenes/perfume36.jpg" alt="Perfume 36">
+        <div class="nombre">Club de Nuit Untold</div>
+        <div class="descripcion">Femenino. Dulce y juvenil, con notas de caramelo y flores, perfecta para un estilo moderno y divertido.</div>
+          <div class="precio">$90000</div>
+        <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+      </div>
+
+
+
+
+
+    
+
+
+      
+      
+  <!-- Sección contacto fuera del contenedor -->
+   </div>
+  </div>
+
+  <div id="contacto-container">
+    <div id="contacto">
+      <h2>Contacto</h2>
+      <p>Envíanos un mensaje por WhatsApp para pedidos:</p>
+      <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">¡Comprar Ahora!</a>
+    </div>
+  </div>
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+    enlace.addEventListener('click', function(e) {
+      e.preventDefault();
+      const destino = document.querySelector(this.getAttribute('href'));
+      destino.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+  });
+</script>
+
+<!-- Modal para perfume -->
+<div id="modalPerfume" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar">&times;</span>
+    <h2 id="modal-nombre">Lattafa Khamrah Qahwa</h2>
+    <img id="modal-imagen" src="imagenes/perfume1.jpg" alt="Perfume" />
+    <div id="modal-miniaturas" style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
+      <img class="miniatura" src="imagenes/perfume1-emp.jpg" alt="Miniatura 1" style="width:60px; cursor:pointer; border-radius:5px;">
+      <img class="miniatura" src="imagenes/perfume1-detalle.jpg" alt="Miniatura 2" style="width:60px; cursor:pointer; border-radius:5px;">
+    </div>
+    <p id="modal-descripcion">
+      Unisex. Fragancia cálida y envolvente, con notas de café tostado, ámbar y madera.
+    </p>
+    <div id="modal-precio">$69000</div>
+    <a class="btn-comprar" href="https://wa.me/5493513976920" target="_blank">Comprar</a>
+  </div>
+</div>
+
+
+<script>
+const modal = document.getElementById('modalPerfume');
+const modalNombre = document.getElementById('modal-nombre');
+const modalImagen = document.getElementById('modal-imagen');
+const modalDescripcion = document.getElementById('modal-descripcion');
+const modalPrecio = document.getElementById('modal-precio');
+const spanCerrar = document.querySelector('.cerrar');
+const modalMiniaturas = document.getElementById('modal-miniaturas');
+
+document.querySelectorAll('.item').forEach((item, index) => {
+  item.addEventListener('click', () => {
+    const p = perfumes[index];
+    modalNombre.textContent = p.nombre;
+    modalImagen.src = p.imagenes[0]; // siempre la primera imagen
+    modalDescripcion.textContent = p.descripcion;
+    modalPrecio.textContent = p.precio;
+
+    // Limpiamos las miniaturas anteriores
+    modalMiniaturas.innerHTML = '';
+
+    // Creamos las miniaturas (2 restantes)
+    for (let i = 1; i < p.imagenes.length; i++) {
+      const mini = document.createElement('img');
+      mini.src = p.imagenes[i];
+      mini.classList.add('miniatura');
+      mini.style.width = '60px';
+      mini.style.cursor = 'pointer';
+      mini.style.borderRadius = '5px';
+      mini.addEventListener('click', () => {
+        modalImagen.src = p.imagenes[i]; // cambiar imagen principal al hacer clic
+      });
+      modalMiniaturas.appendChild(mini);
+    }
+
+    modal.style.display = "block";
+  });
+});
+
+spanCerrar.onclick = () => { modal.style.display = "none"; }
+window.onclick = (e) => { if(e.target == modal) modal.style.display = "none"; }
+
+const perfumes = [
+  { nombre: "Lattafa Khamrah Qahwa", imagenes:["imagenes/perfume1.jpg","imagenes/perfume1-emp.jpg","imagenes/perfume1-detalle.jpg"], descripcion:"Unisex. Fragancia cálida y envolvente, con notas de café tostado, ámbar y madera.", precio:"$69000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa Eclaire", imagenes:["imagenes/perfume2.jpg","imagenes/perfume2-emp.jpg","imagenes/perfume2-detalle.jpg"], descripcion:"Femenino. Delicada y sofisticada, combina flores blancas y almizcle.", precio:"$60000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa Sublime", imagenes:["imagenes/perfume3.jpg","imagenes/perfume3-emp.jpg","imagenes/perfume3-detalle.jpg"], descripcion:"Unisex. Notas frescas y amaderadas, perfecto para el día o la noche.", precio:"$70000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa Asad Zanzíbar", imagenes:["imagenes/perfume4.jpg","imagenes/perfume4-emp.jpg","imagenes/perfume4-detalle.jpg"], descripcion:"Masculino. Aroma intenso y especiado con acordes de madera, cuero y especias orientales.", precio:"$65000", link:"https://wa.me/5493513976920" },
+  { nombre: "Al Haramain Amber Oud Gold 120 ml", imagenes:["imagenes/perfume5.jpg","imagenes/perfume5-emp.jpg","imagenes/perfume5-detalle.jpg"], descripcion:"Unisex. Rico y lujoso, mezcla de ámbar, oud y especias cálidas.", precio:"$96000", link:"https://wa.me/5493513976920" },
+  { nombre: "Armaf Odyssey Mandarin Sky", imagenes:["imagenes/perfume6.jpg","imagenes/perfume6-emp.jpg","imagenes/perfume6-detalle.jpg"], descripcion:"Unisex. Fresco y cítrico, con toques de mandarina y notas acuáticas.", precio:"$68000", link:"https://wa.me/5493513976920" },
+  { nombre: "Afnan 9 PM Elixir", imagenes:["imagenes/perfume7.jpg","imagenes/perfume7-emp.jpg","imagenes/perfume7-detalle.jpg"], descripcion:"Masculino. Moderno y audaz, combina especias orientales con madera y ámbar.", precio:"$95000", link:"https://wa.me/5493513976920" },
+  { nombre: "Bharara King", imagenes:["imagenes/perfume8.jpg","imagenes/perfume8-emp.jpg","imagenes/perfume8-detalle.jpg"], descripcion:"Masculino. Fragancia intensa y elegante, con notas amaderadas y orientales.", precio:"$110000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa Asad Bourbon", imagenes:["imagenes/perfume9.jpg","imagenes/perfume9-emp.jpg","imagenes/perfume9-detalle.jpg"], descripcion:"Unisex. Aroma cítrico-frutal con notas de naranja, limón y almizcle.", precio:"$78000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa Amethyst", imagenes:["imagenes/perfume10.jpg","imagenes/perfume10-emp.jpg","imagenes/perfume10-detalle.jpg"], descripcion:"Femenino. Fragancia floral y afrutada, delicada y elegante.", precio:"$73000", link:"https://wa.me/5493513976920" },
+  { nombre: "Armaf Club de Nuit Intense", imagenes:["imagenes/perfume11.jpg","imagenes/perfume11-emp.jpg","imagenes/perfume11-detalle.jpg"], descripcion:"Masculino. Potente y carismático, con notas de bergamota, manzana y madera de abeto.", precio:"$82000", link:"https://wa.me/5493513976920" },
+  { nombre: "Arabian Sky", imagenes:["imagenes/perfume12.jpg","imagenes/perfume12-emp.jpg","imagenes/perfume12-detalle.jpg"], descripcion:"Masculino. Oriental y profundo, con oud, especias y madera.", precio:"$76000", link:"https://wa.me/5493513976920" },
+  { nombre: "Rasasi Hawas Him", imagenes:["imagenes/perfume13.jpg","imagenes/perfume13-emp.jpg","imagenes/perfume13-detalle.jpg"], descripcion:"Masculino. Fresco y enérgico, mezcla de cítricos y maderas suaves.", precio:"$79000", link:"https://wa.me/5493513976920" },
+  { nombre: "Rasasi Hawas Ice", imagenes:["imagenes/perfume14.jpg","imagenes/perfume14-emp.jpg","imagenes/perfume14-detalle.jpg"], descripcion:"Masculino. Notas acuáticas y frutales con fondo amaderado.", precio:"$81000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lataffa Asad", imagenes:["imagenes/perfume15.jpg","imagenes/perfume15-emp.jpg","imagenes/perfume15-detalle.jpg"], descripcion:"Masculino. Elegante y sofisticado, combina especias, ámbar y maderas nobles.", precio:"$83000", link:"https://wa.me/5493513976920" },
+  { nombre: "Bharara King Parfum", imagenes:["imagenes/perfume16.jpg","imagenes/perfume16-emp.jpg","imagenes/perfume16-detalle.jpg"], descripcion:"Masculino. Aroma misterioso y potente, con cuero, madera y especias.", precio:"$84000", link:"https://wa.me/5493513976920" },
+  { nombre: "Bharara Rose", imagenes:["imagenes/perfume17.jpg","imagenes/perfume17-emp.jpg","imagenes/perfume17-detalle.jpg"], descripcion:"Femenino. Fresco y aventurero, mezcla cítricos y maderas.", precio:"$85000", link:"https://wa.me/5493513976920" },
+  { nombre: "Maison Alhambra Salvo Elixir", imagenes:["imagenes/perfume18.jpg","imagenes/perfume18-emp.jpg","imagenes/perfume18-detalle.jpg"], descripcion:"Unisex. Ligero y elegante, notas florales y amaderadas.", precio:"$86000", link:"https://wa.me/5493513976920" },
+  { nombre: "Maison Alhambra Sceptre Malachite", imagenes:["imagenes/perfume19.jpg","imagenes/perfume19-emp.jpg","imagenes/perfume19-detalle.jpg"], descripcion:"Unisex. Fresco y sofisticado, con notas cítricas y un toque amaderado.", precio:"$87000", link:"https://wa.me/5493513976920" },
+  { nombre: "Club de Nuit Oud", imagenes:["imagenes/perfume20.jpg","imagenes/perfume20-emp.jpg","imagenes/perfume20-detalle.jpg"], descripcion:"Masculino. Aroma cálido y profundo, mezcla de madera, ámbar y especias.", precio:"$88000", link:"https://wa.me/5493513976920" },
+  { nombre: "Club de Nuit Iconic", imagenes:["imagenes/perfume21.jpg","imagenes/perfume21-emp.jpg","imagenes/perfume21-detalle.jpg"], descripcion:"Femenino. Rosa intensa con fondo dulce y amaderado.", precio:"$88000", link:"https://wa.me/5493513976920" },
+  { nombre: "Emeer", imagenes:["imagenes/perfume22.jpg","imagenes/perfume22-emp.jpg","imagenes/perfume22-detalle.jpg"], descripcion:"Femenino. Fragancia floral fresca y delicada.", precio:"$89000", link:"https://wa.me/5493513976920" },
+  { nombre: "Pharaoh Remesesses II", imagenes:["imagenes/perfume23.jpg","imagenes/perfume23-emp.jpg","imagenes/perfume23-detalle.jpg"], descripcion:"Femenino. Dulce y frutal, con notas de cereza y almizcle.", precio:"$90000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa His Confession", imagenes:["imagenes/perfume24.jpg","imagenes/perfume24-emp.jpg","imagenes/perfume24-detalle.jpg"], descripcion:"Masculino. Aroma elegante y masculino, con notas amaderadas y especiadas.", precio:"$91000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa Her Confession", imagenes:["imagenes/perfume25.jpg","imagenes/perfume25-emp.jpg","imagenes/perfume25-detalle.jpg"], descripcion:"Femenino. Delicada y floral, con notas dulces y almizcladas.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Armaf Club de Nuit Woman", imagenes:["imagenes/perfume26.jpg","imagenes/perfume26-emp.jpg","imagenes/perfume26-detalle.jpg"], descripcion:"Femenino. Floral y afrutada, con notas frescas de rosa y jazmín.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Armaf Odyssey Candee", imagenes:["imagenes/perfume27.jpg","imagenes/perfume27-emp.jpg","imagenes/perfume27-detalle.jpg"], descripcion:"Femenino. Dulce y chispeante, con notas frutales y florales.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Afnan 9 PM Pour Femme", imagenes:["imagenes/perfume28.jpg","imagenes/perfume28-emp.jpg","imagenes/perfume28-detalle.jpg"], descripcion:"Femenino. Elegante y nocturna, mezcla de flores y madera.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Nebras", imagenes:["imagenes/perfume29.jpg","imagenes/perfume29-emp.jpg","imagenes/perfume29-detalle.jpg"], descripcion:"Femenino. Fragancia intensa y sofisticada, con notas orientales y florales.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Lattafa Yara Candy", imagenes:["imagenes/perfume30.jpg","imagenes/perfume30-emp.jpg","imagenes/perfume30-detalle.jpg"], descripcion:"Femenino. Dulce y juvenil, con notas de caramelo y flores.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Kit My Yara Collection", imagenes:["imagenes/perfume31.jpg","imagenes/perfume31-emp.jpg","imagenes/perfume31-detalle.jpg"], descripcion:"Femenino. Dulce y juvenil, con notas de caramelo y flores.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Xerjoff Erba Pura", imagenes:["imagenes/perfume32.jpg","imagenes/perfume32-emp.jpg","imagenes/perfume32-detalle.jpg"], descripcion:"Femenino. Dulce y juvenil, con notas de caramelo y flores.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Bade'e Al Oud Honor & Glory", imagenes:["imagenes/perfume33.jpg","imagenes/perfume33-emp.jpg","imagenes/perfume33-detalle.jpg"], descripcion:"Femenino. Dulce y juvenil, con notas de caramelo y flores.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Xerjoff Naxos", imagenes:["imagenes/perfume34.jpg","imagenes/perfume34-emp.jpg","imagenes/perfume34-detalle.jpg"], descripcion:"Femenino. Dulce y juvenil, con notas de caramelo y flores.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Amber Oud Private Edition", imagenes:["imagenes/perfume35.jpg","imagenes/perfume35-emp.jpg","imagenes/perfume35-detalle.jpg"], descripcion:"Femenino. Dulce y juvenil, con notas de caramelo y flores.", precio:"$92000", link:"https://wa.me/5493513976920" },
+  { nombre: "Club de Nuit Untold", imagenes:["imagenes/perfume36.jpg","imagenes/perfume36-emp.jpg","imagenes/perfume36-detalle.jpg"], descripcion:"Femenino. Dulce y juvenil, con notas de caramelo y flores.", precio:"$92000", link:"https://wa.me/5493513976920" }
+];
+
+</script>
+
+
+</body>
+</html>
